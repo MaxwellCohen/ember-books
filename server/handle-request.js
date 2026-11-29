@@ -14,7 +14,10 @@ let templatePromise;
 let emberAppPromise;
 
 function getTemplate() {
-  templatePromise ??= readFile(resolve(root, 'dist/server/template.html'), 'utf8');
+  templatePromise ??= readFile(
+    resolve(root, 'dist/server/template.html'),
+    'utf8',
+  );
   return templatePromise;
 }
 
@@ -59,7 +62,10 @@ export async function handleFetch(request, options = {}) {
     return new Response('Not found', { status: 404 });
   }
 
-  const [template, emberApp] = await Promise.all([getTemplate(), getEmberApp()]);
+  const [template, emberApp] = await Promise.all([
+    getTemplate(),
+    getEmberApp(),
+  ]);
   const rendered = await emberApp.renderRoute(`${url.pathname}${url.search}`, {
     settledTimeout: 8000,
   });

@@ -30,7 +30,10 @@ const languageFilter = (language) => {
 const pageCountFilter = (maxPages) => lte(books.num_pages, maxPages);
 
 const imageFilter = () =>
-  and(not(isNull(books.image_url)), sql`${books.image_url} != ${EMPTY_IMAGE_URL}`);
+  and(
+    not(isNull(books.image_url)),
+    sql`${books.image_url} != ${EMPTY_IMAGE_URL}`,
+  );
 
 const searchFilter = (search) =>
   search

@@ -1,4 +1,8 @@
-import { bookPayload, catalogPayload, searchParamsFromUrl } from '../server/catalog-api.js';
+import {
+  bookPayload,
+  catalogPayload,
+  searchParamsFromUrl,
+} from '../server/catalog-api.js';
 
 function applySecrets(env) {
   if (env?.POSTGRES_URL) process.env.POSTGRES_URL = env.POSTGRES_URL;

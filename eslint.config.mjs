@@ -30,7 +30,13 @@ const esmParserOptions = {
 };
 
 export default defineConfig([
-  globalIgnores(['dist/', 'coverage/', '!**/.*']),
+  globalIgnores([
+    'dist/',
+    'coverage/',
+    '!**/.*',
+    // Deploy tooling shared by every Books port, not app code.
+    '.github/scripts/',
+  ]),
   js.configs.recommended,
   eslintConfigPrettier,
   ember.configs.base,
@@ -64,6 +70,16 @@ export default defineConfig([
     files: ['tests/**/*-test.{js,gjs}'],
     plugins: {
       qunit,
+    },
+  },
+  /**
+   * This app calls its own JSON API with fetch() and does not use a WarpDrive
+   * store, so the store.request() rule does not apply to these files.
+   */
+  {
+    files: ['app/lib/book/load-catalog.js'],
+    rules: {
+      'warp-drive/no-external-request-patterns': 'off',
     },
   },
   /**

@@ -88,7 +88,11 @@ async function setupDev(app) {
       request.log.info({ url: request.url }, 'ssr:start');
       let template = await readFile(resolve(root, 'index.html'), 'utf8');
       template = await vite.transformIndexHtml(request.url, template);
-      const { html, rendered } = await renderHtml(emberApp, request.url, template);
+      const { html, rendered } = await renderHtml(
+        emberApp,
+        request.url,
+        template,
+      );
       request.log.info({ status: rendered.statusCode }, 'ssr:done');
       if (rendered.error) request.log.error(rendered.error);
       return reply.code(rendered.statusCode).type('text/html').send(html);
@@ -114,7 +118,10 @@ async function setupProd(app) {
     wildcard: false,
   });
 
-  const template = await readFile(resolve(dist, 'server/template.html'), 'utf8');
+  const template = await readFile(
+    resolve(dist, 'server/template.html'),
+    'utf8',
+  );
   const emberApp = await createEmberApp(resolve(dist, 'server/app-ssr.js'), {
     workers: 1,
   });
@@ -125,7 +132,11 @@ async function setupProd(app) {
     if (!shouldSSR(request.url)) return;
 
     try {
-      const { html, rendered } = await renderHtml(emberApp, request.url, template);
+      const { html, rendered } = await renderHtml(
+        emberApp,
+        request.url,
+        template,
+      );
       if (rendered.error) request.log.error(rendered.error);
       return reply.code(rendered.statusCode).type('text/html').send(html);
     } catch (error) {
@@ -150,6 +161,7 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, async () => {
     await emberApp.destroy();
     await app.close();
+    // eslint-disable-next-line n/no-process-exit -- shutdown handler: exit once the app and server are closed
     process.exit(0);
   });
 }
