@@ -37,6 +37,8 @@ export default defineConfig([
     // Playwright specs are TypeScript and build output is generated.
     'feature-tests/**/*.ts',
     'feature-tests/.out/',
+    // Deploy tooling shared by every Books port, not app code.
+    '.github/scripts/',
   ]),
   js.configs.recommended,
   eslintConfigPrettier,
